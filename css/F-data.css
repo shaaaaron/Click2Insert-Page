@@ -1,0 +1,46 @@
+#data{padding:0;color:#171c26;max-width:1160px}
+#data article{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,60fr);column-gap:5%;align-content:center;padding:clamp(44px,4.5vw,68px) 0}
+#data article+article{border-top:1px solid var(--line)}
+#data .data-copy{align-self:center;grid-area:1/1}
+#data .overline{margin-bottom:18px}
+#data .overline span{color:#8691ab;font-weight:500}
+#data h2{font-size:clamp(32px,3.05vw,46px);font-weight:675;line-height:1.1;letter-spacing:-.046em;text-wrap:balance}
+#data p{margin:14px 0 0;font-size:clamp(16px,1.24vw,18px);line-height:1.56;color:#515d6e;text-wrap:pretty}
+#data figure{grid-area:1/2/3/3;align-self:center;margin:0}
+#data img{width:100%;height:auto}
+#data article:not(:has(.obtn)) figure{grid-row:1}
+#data .obtn{grid-area:2/1;align-self:start;justify-self:start;margin-top:24px;background:#171c26;border-radius:30px;color:white;min-height:44px;padding:11px 19px}
+#data .obtn:hover{background:#3657de}
+#data article:has(.obtn) .data-copy{align-self:end}
+#data article:has(.obtn){grid-template-rows:auto auto}
+#data:lang(zh) h2{letter-spacing:-.025em;font-size:clamp(28px,2.4vw,35px);line-height:1.25}
+#data:lang(zh) p{line-height:1.75}
+#data:lang(zh) .overline{letter-spacing:.09em}
+body:not(.reading-method) :is(#ovbar,#ovshow){visibility:hidden}
+@media(max-width:940px){
+  #data article{column-gap:4%;grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+  #data p{font-size:15px}
+}
+@media(max-width:800px){
+  #data article,#data article:has(.obtn){display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:36px 0}
+  #data .data-copy,#data article:has(.obtn) .data-copy{align-self:stretch}
+  #data .overline{margin-bottom:13px}
+  #data figure{width:100%;margin-top:22px}
+  #data p{font-size:16px;margin-top:12px}
+  #data h2{font-size:32px}
+  #data .obtn{align-self:flex-start}
+}
+#data+#overview{margin-top:0}
+@media(max-width:680px){
+ .navlinks a[href="#data"]{display:flex}
+ .navlinks{gap:10px;white-space:nowrap}
+}
+@media(max-width:410px){
+ .navlinks{gap:8px;font-size:12px}
+ .brand{font-size:16px;gap:3px}
+ .brand svg{width:20px}
+}
+@media(max-width:370px){
+ nav{flex-direction:column;justify-content:center;gap:5px}
+ .navlinks{gap:17px}
+}

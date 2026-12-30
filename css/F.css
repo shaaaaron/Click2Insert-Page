@@ -1,0 +1,55 @@
+#mount{margin-bottom:34px}
+#arch[hidden],#mount .method[hidden],#arch button[hidden]{display:none!important}
+#arch{margin:0;background:#e9edf3;border-radius:23px;padding:8px;color:#253245;--tone:#44526b}
+.panels{display:grid;grid-template-columns:638fr 280fr 344fr;gap:8px;align-items:start}
+#arch svg.panel{height:auto;width:100%;fill:initial;stroke:none;stroke-width:1;display:block;overflow:visible;font-family:"Segoe UI",Arial,sans-serif}
+#arch svg.panel text{letter-spacing:-.2px}
+#arch .unit{cursor:pointer;transition:opacity .16s;pointer-events:bounding-box;outline:none}
+#arch .dim{opacity:.24}
+#arch .active text{fill:var(--tone)}
+#arch .unit:focus-visible{outline:2px solid var(--tone);outline-offset:1.5px}
+#arch figcaption{display:flex;gap:10px;align-items:center;padding:9px 14px 2px;min-height:38px;color:#475973;font:400 14px/1.4 'Segoe UI',Arial,sans-serif}
+#arch figcaption i{height:8px;width:8px;border-radius:10px;background:var(--tone);flex-shrink:0}
+#arch figcaption b{color:var(--tone);margin-right:6px;font-weight:650}
+#arch figcaption button{margin-left:auto;display:flex;align-items:center;gap:3px;flex-shrink:0;font-size:13px}
+#arch figcaption button:hover{color:#225dca}
+#arch figcaption svg{height:14px;width:14px}
+#detail{width:100%;height:100%;max-width:none;max-height:none;background:#f9fafc;color:#172234;padding:0 2.5vw;overflow:auto;border:none}
+#detail[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center}
+#detail .detailtop{width:min(95vw,195vh);padding:20px 0;display:flex;gap:20px;align-items:center}
+.detailtop strong{font-size:20px;letter-spacing:-.05em}
+.detailtop a,.detailtop button{display:flex;align-items:center;gap:6px}
+.detailtop a{margin-left:auto;font-size:14px;color:#2458c2}
+.detailtop button{padding:10px;background:#e9edf3;border-radius:100%}
+#detail #arch{width:min(95vw,195vh);margin:0 auto 50px}
+#detail #arch figcaption{font-size:clamp(14px,1.03vw,20px)}
+#ovbar button[data-version]{color:inherit}
+#ovbar button.is-current{color:white;background:#1c222e}
+#overview.ovF .ohead{margin-bottom:26px}
+@media(min-width:981px) and (max-height:900px){
+ #overview.ovF{padding-top:38px;padding-bottom:66px}
+ #overview.ovF .overline{margin-bottom:12px}
+ #overview.ovF .ohead{margin-bottom:24px}
+ #overview.ovF .ohead p{margin-top:10px}
+ #overview.ovF .contrib article{padding-top:11px}
+ #overview.ovF #mount{margin-bottom:25px}
+}
+@media(max-width:1000px){
+ #arch .panels{grid-template-columns:280fr 344fr}
+ #arch .p0{grid-column:span 2}
+ #arch figcaption{position:sticky;bottom:58px;z-index:1;padding:9px 10px;border-radius:12px;background:#e9edf3fa;min-height:64px}
+ #detail #arch figcaption{bottom:5px}
+ #arch figcaption i{display:none}
+}
+@media(max-width:600px){
+ #arch{border-radius:15px;padding:5px}
+ #arch .panels{gap:5px}
+ #arch figcaption,#detail #arch figcaption{font-size:13px;align-items:flex-start}
+ #arch figcaption button{font-size:0;padding:3px}
+ #detail #arch .panels{display:flex;flex-direction:column;gap:7px}
+ #detail #arch .p0{width:164%;max-width:none}
+ #detail #arch .panels{overflow:auto}
+ #detail #arch .p1,#detail #arch .p2{width:100%}
+ #ovbar strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#arch .unit{transition:none}}

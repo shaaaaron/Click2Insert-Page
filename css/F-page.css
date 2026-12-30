@@ -1,0 +1,116 @@
+/* Final project page. Keep the design comparison controls in the separate previews. */
+#ovbar,#ovshow{display:none!important}
+.B .intro .kicker{font-size:clamp(18px,1.42vw,23px);letter-spacing:-.018em;line-height:1.3;text-transform:none;font-weight:650;color:#2c4da5;margin-top:15px;gap:9px}
+.B .intro .kicker .dot{width:9px;height:9px;background:#ffbb31}
+.B .intro h1{margin-top:0}
+.B .credits{margin-top:24px;padding-top:20px}
+.B .aff{margin-top:12px}
+.B .notes{margin-top:9px;color:#626b7a;font-size:13px}
+.B .actions{margin-top:28px}
+#motivation .overline,#data .overline,#overview .overline{font-size:13px;font-weight:650;letter-spacing:.105em}
+#motivation,#overview.ovF,#results,#cite{padding-block:clamp(48px,5.1vw,78px)}
+#motivation h2,#overview h2,#results h2,#cite h2{font-size:clamp(36px,3.55vw,54px);line-height:1.12;font-weight:675;letter-spacing:-.045em}
+:lang(zh) :is(#motivation,#overview,#results,#cite) h2{letter-spacing:-.022em}
+#data article{padding-block:clamp(40px,4vw,60px)}
+#data article+article{border-top:0}
+#data article:last-child{padding-bottom:clamp(48px,5.1vw,78px)}
+#data article+article .data-copy{align-self:center}
+#data article:has(.obtn) .data-copy{align-self:end}
+#overview .contrib article{border:0;padding-top:0}
+#overview #mount{margin-bottom:32px}
+#cite .bib-copy{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#191f2b;color:white;border-radius:32px;min-width:146px;padding:12px 18px;font-weight:600;font-size:14px;transition:background .15s}
+#cite .bib-copy:hover,#cite .bib-copy.copied{background:#345ac9}
+#cite .bib-copy:focus-visible{outline:3px solid #94aeff;outline-offset:3px}
+#cite p{max-width:100%;font-size:17px;line-height:1.75;margin:22px 0 26px;color:#485364}
+#cite>a{font-size:14px;color:#566377}
+#cite>a:hover{color:#3657de}
+#cite textarea{width:100%;height:14em;padding:16px;border:1px solid #d9e1ee;line-height:1.5;border-radius:10px;margin-bottom:20px}
+@media(max-width:980px){
+ .B .intro .kicker{margin-top:13px}
+ .B .intro .notes{font-size:12px}
+}
+@media(max-width:800px){
+ #data article+article .data-copy{align-self:stretch}
+ #data article{padding-block:28px}
+ #motivation,#overview.ovF,#results,#cite{padding-block:40px}
+ #motivation h2,#overview h2,#results h2,#cite h2{font-size:clamp(29px,7.8vw,36px)}
+ #data article:last-child{padding-bottom:40px}
+ #data article+article{border-top:1px solid #edf0f6}
+ #cite p{font-size:16px}
+ #cite .bib-copy{min-width:124px;font-size:13px;gap:7px;padding:11px 12px}
+ #motivation .overline,#data .overline,#overview .overline{font-size:12px}
+}
+@media(max-width:510px){
+ .B .intro .kicker{font-size:18px}
+ .B .intro .notes{font-size:11px;column-gap:10px}
+ .B .intro .credits{padding-top:16px;margin-top:19px}
+ .B .intro .actions{margin-top:22px}
+ #cite p{font-size:15px}
+}
+/* Size the subtitle against the logo column. */
+.B .intro{container-type:inline-size}
+.B .intro .headline{font-size:min(30px,4.52cqi);letter-spacing:-.032em;line-height:1.3;text-wrap:balance}
+.B .intro .headline em{display:inline}
+.B .intro .headline:lang(zh){font-size:min(32px,5.65cqi);letter-spacing:0}
+#data .data-scale h2{font-size:clamp(36px,3.55vw,54px);letter-spacing:-.045em}
+#data .data-scale h3{font-size:16px;font-weight:600;line-height:1.35;color:#343d50;margin:0}
+#data .data-scale p{margin:0;display:flex;gap:16px 24px;line-height:1.35;font-size:15px}
+#data .data-scale span{white-space:nowrap}
+#data .data-scale b{font-size:clamp(20px,1.85vw,27px);letter-spacing:-.035em;color:#2b51b9;font-weight:680}
+#data article{column-gap:2%}
+#data .data-copy{max-width:none}
+#examples-media{aspect-ratio:932/474}
+#cite .paper-reference{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 34px;align-items:center;padding:25px 0}
+#cite .paper-reference+.paper-reference{border-top:1px solid #e5e9ef}
+#cite .paper-reference h3{font-size:clamp(18px,1.44vw,22px);line-height:1.35;margin:0;font-weight:620;letter-spacing:-.018em}
+#cite .paper-reference h3 a{color:#172032}
+#cite .paper-reference h3 a:hover{color:#3459c5}
+#cite .paper-reference h3 svg{vertical-align:-1px;color:#3156b8}
+#cite .paper-reference p{font-size:15px;line-height:1.6;margin:7px 0 0}
+#cite .paper-reference p span{white-space:nowrap;font-weight:600;color:#32476a}
+#cite textarea{grid-column:1/-1;margin:0}
+#cite>a{display:inline-block;margin-top:14px}
+
+
+@media(max-width:800px){
+ #data .data-scale h2{font-size:clamp(29px,7.8vw,36px)}
+ #data .data-scale p{font-size:14px;gap:6px 16px;flex-wrap:wrap;margin-top:2px}
+ #data .data-scale h3{font-size:15px}
+ #cite .paper-reference{grid-template-columns:1fr;justify-items:start;gap:16px}
+ #cite .paper-reference p{font-size:14px}
+}
+@media(max-width:390px){
+ #data .data-scale p{font-size:13px;gap:4px 11px}
+ #data .data-scale b{font-size:18px}
+}
+#data .data-copy{container-type:inline-size;width:100%}
+#data .data-copy h2:lang(en){font-size:min(45px,9.9cqi)}
+#data .data-copy h2:lang(zh){font-size:min(35px,9.75cqi)}
+#data .example-picker{width:max-content;max-width:100%;margin:19px 0 16px}
+#data .example-picker button:focus-visible{outline:2px solid #345ac9;outline-offset:-2px}
+@container (max-width:360px){
+ #data .example-picker button{padding-inline:11px;font-size:13px}
+}
+@container (max-width:315px){
+ #data .example-picker button{padding-inline:8px;font-size:12px}
+}
+@media(max-width:800px){
+ #data .data-copy h2:lang(en){font-size:min(34px,9.9cqi)}
+ #data .example-picker{margin:14px 0 10px}
+}
+html{scroll-padding-top:var(--bar-height,calc(var(--nav) + 1px))}
+#top>header{position:sticky;top:0;z-index:40;background:#fff}
+#top>header nav a[aria-current="location"]{color:#2c4da5}
+#top>header .navlinks a[href^="#"]{position:relative}
+#top>header .navlinks a[aria-current="location"]::after{content:"";position:absolute;bottom:-7px;left:0;right:0;height:2px;background:#ffbd31;border-radius:2px}
+#data .data-scale{padding-top:clamp(48px,5.1vw,78px);display:flex;align-items:center;justify-content:space-between;gap:18px;border:0}
+#data .data-scale>div{display:flex;align-items:center;gap:24px}
+#data .data-scale p{margin:0}
+@media(max-width:970px){
+ #data .data-scale>div{display:block}
+ #data .data-scale p{margin-top:3px}
+}
+@media(max-width:680px){
+ #data .data-scale{align-items:start;flex-direction:column;padding-top:40px;gap:14px}
+ #top>header .navlinks a[aria-current="location"]::after{bottom:-5px}
+}
