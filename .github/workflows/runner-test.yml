@@ -1,0 +1,11 @@
+name: Runner Test
+on:
+  push:
+    branches: [diagnostic/runner-check-1231]
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo "runner works"
