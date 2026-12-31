@@ -72,11 +72,20 @@
   media.id='examples-media';
   const desc=cases.querySelector('p');
   desc.setAttribute('aria-live','polite');
+  desc.setAttribute('aria-atomic','true');
+  desc.className='scene-description';
+  // Stack all summaries so the longest one sets the height at each viewport width.
+  const summaries=categories.map(([, ,text])=>{
+    const span=document.createElement('span');
+    span.textContent=text;
+    return span;
+  });
+  desc.replaceChildren(...summaries);
   desc.nextElementSibling.textContent=zh?'斜线从左向右扫过，逐渐显现移除物体前的原视频。':'The diagonal wipe reveals the original video over the background clip.';
   title.after(pick);
   const images=[media.querySelector('img')];
   function choose(i){
-    const [file,,summary,alt]=categories[i];
+    const [file,,,alt]=categories[i];
     if(!images[i]){
       const img=new Image(932,474);
       img.alt=alt;
@@ -84,7 +93,7 @@
       images[i]=img;
     }
     media.replaceChildren(images[i]);
-    desc.textContent=summary;
+    summaries.forEach((span,k)=>span.setAttribute('aria-hidden',String(k!==i)));
     Array.from(pick.children).forEach((btn,k)=>{
       btn.classList.toggle('on',k===i);
       btn.setAttribute('aria-pressed',String(k===i));

@@ -44,3 +44,6 @@ body:not(.reading-method) :is(#ovbar,#ovshow){visibility:hidden}
  nav{flex-direction:column;justify-content:center;gap:5px}
  .navlinks{gap:17px}
 }
+#data .scene-description{display:grid;grid-template-columns:minmax(0,1fr)}
+#data .scene-description>span{grid-area:1/1}
+#data .scene-description>span[aria-hidden="true"]{visibility:hidden}
